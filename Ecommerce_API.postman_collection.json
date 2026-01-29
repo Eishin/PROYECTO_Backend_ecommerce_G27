@@ -1,0 +1,272 @@
+{
+  "info": {
+    "name": "E-Commerce API - Computadoras",
+    "description": "Colección de endpoints para la API de venta de computadoras",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8000",
+      "type": "string"
+    },
+    {
+      "key": "access_token",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Register User",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"usuario1\",\n  \"email\": \"usuario1@example.com\",\n  \"password\": \"password123\",\n  \"password2\": \"password123\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/auth/register/",
+              "host": ["{{base_url}}"],
+              "path": ["api", "auth", "register", ""]
+            }
+          }
+        },
+        {
+          "name": "Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var jsonData = pm.response.json();",
+                  "pm.collectionVariables.set(\"access_token\", jsonData.access);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"usuario1\",\n  \"password\": \"password123\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/auth/login/",
+              "host": ["{{base_url}}"],
+              "path": ["api", "auth", "login", ""]
+            }
+          }
+        },
+        {
+          "name": "Refresh Token",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"refresh\": \"YOUR_REFRESH_TOKEN_HERE\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/auth/token/refresh/",
+              "host": ["{{base_url}}"],
+              "path": ["api", "auth", "token", "refresh", ""]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Articles",
+      "item": [
+        {
+          "name": "List All Articles",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/articles/",
+              "host": ["{{base_url}}"],
+              "path": ["api", "articles", ""]
+            }
+          }
+        },
+        {
+          "name": "Get Article by ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/articles/1/",
+              "host": ["{{base_url}}"],
+              "path": ["api", "articles", "1", ""]
+            }
+          }
+        },
+        {
+          "name": "Create Article",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Laptop Dell XPS 15\",\n  \"description\": \"Laptop de alto rendimiento con pantalla InfinityEdge\",\n  \"price\": \"1299.99\",\n  \"stock\": 10,\n  \"brand\": \"Dell\",\n  \"processor\": \"Intel Core i7-11800H\",\n  \"ram\": \"16GB DDR4\",\n  \"storage\": \"512GB NVMe SSD\",\n  \"graphics_card\": \"NVIDIA GeForce RTX 3050 Ti\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/articles/",
+              "host": ["{{base_url}}"],
+              "path": ["api", "articles", ""]
+            }
+          }
+        },
+        {
+          "name": "Update Article (PUT)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Laptop Dell XPS 15 Updated\",\n  \"description\": \"Laptop actualizada con nuevas especificaciones\",\n  \"price\": \"1399.99\",\n  \"stock\": 8,\n  \"brand\": \"Dell\",\n  \"processor\": \"Intel Core i7-12700H\",\n  \"ram\": \"32GB DDR5\",\n  \"storage\": \"1TB NVMe SSD\",\n  \"graphics_card\": \"NVIDIA GeForce RTX 3060\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/articles/1/",
+              "host": ["{{base_url}}"],
+              "path": ["api", "articles", "1", ""]
+            }
+          }
+        },
+        {
+          "name": "Partial Update Article (PATCH)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"price\": \"1199.99\",\n  \"stock\": 15\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/articles/1/",
+              "host": ["{{base_url}}"],
+              "path": ["api", "articles", "1", ""]
+            }
+          }
+        },
+        {
+          "name": "Delete Article",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/articles/1/",
+              "host": ["{{base_url}}"],
+              "path": ["api", "articles", "1", ""]
+            }
+          }
+        },
+        {
+          "name": "Get Active Articles",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/articles/active/",
+              "host": ["{{base_url}}"],
+              "path": ["api", "articles", "active", ""]
+            }
+          }
+        },
+        {
+          "name": "Filter by Brand",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/articles/by_brand/?brand=Dell",
+              "host": ["{{base_url}}"],
+              "path": ["api", "articles", "by_brand", ""],
+              "query": [
+                {
+                  "key": "brand",
+                  "value": "Dell"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
